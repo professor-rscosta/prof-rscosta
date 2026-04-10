@@ -39,9 +39,37 @@ const HeroSection = () => (
         </div>
       </AnimateOnScroll>
 
+      {/* Profile Photo */}
       <AnimateOnScroll className="hidden md:flex items-center justify-center">
-        <div className="w-[280px] h-[280px] rounded-full bg-gradient-to-br from-card to-[hsl(220,25%,15%)] border-2 border-primary/20 flex items-center justify-center shadow-[0_0_40px_hsla(40,65%,55%,0.15)]">
-          <span className="font-display text-7xl font-bold text-primary">RSC</span>
+        <div className="relative">
+          {/* Outer glow ring */}
+          <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-primary via-primary/40 to-transparent blur-md opacity-60" />
+
+          {/* Gold decorative ring */}
+          <div className="absolute -inset-[3px] rounded-full bg-gradient-to-br from-primary/80 via-primary/20 to-primary/60" />
+
+          {/* Photo container */}
+          <div className="relative w-[300px] h-[300px] rounded-full overflow-hidden border-2 border-primary/30 shadow-[0_0_60px_hsla(40,65%,55%,0.25)]">
+            <img
+              src="/perfil-rscosta.png"
+              alt="Prof. Me. Ramon Santos Costa"
+              className="w-full h-full object-cover object-top scale-110"
+            />
+            {/* Subtle overlay for blending */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[hsl(220,25%,6%)]/30 via-transparent to-transparent" />
+          </div>
+
+          {/* Floating badge — bottom left */}
+          <div className="absolute -bottom-3 -left-4 bg-card border border-primary/30 rounded-xl px-4 py-2 shadow-lg backdrop-blur-sm">
+            <p className="text-primary font-bold text-sm">15+ Anos</p>
+            <p className="text-muted-foreground text-[11px]">de Experiência</p>
+          </div>
+
+          {/* Floating badge — top right */}
+          <div className="absolute -top-3 -right-4 bg-card border border-primary/30 rounded-xl px-4 py-2 shadow-lg backdrop-blur-sm">
+            <p className="text-primary font-bold text-sm">500+</p>
+            <p className="text-muted-foreground text-[11px]">Alunos Formados</p>
+          </div>
         </div>
       </AnimateOnScroll>
     </div>
